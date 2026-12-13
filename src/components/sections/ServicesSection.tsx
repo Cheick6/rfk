@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { AppLink } from '@/components/ui/AppLink';
 import { Container } from '@/components/ui/Container';
 import { Icon } from '@/components/ui/icons';
+import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { ServiceGrid } from '@/components/ui/ServiceGrid';
 import { Heading } from '@/components/ui/Typography';
@@ -37,7 +38,7 @@ export function ServicesSection() {
         <ServiceGrid services={FEATURED.map(getService)} />
         <View role="list" className="flex-row flex-wrap border-t border-line">
           {OTHERS.map(getService).map((service) => (
-            <View role="listitem" key={service.slug} className="w-full border-b border-line sm:w-1/2">
+            <Reveal role="listitem" key={service.slug} className="w-full border-b border-line sm:w-1/2">
               <AppLink href={`/${service.slug}`} className="group flex-row items-center gap-4 py-5 sm:pr-8">
                 <Icon name={service.icon} size={24} />
                 <View className="flex-1">
@@ -47,7 +48,7 @@ export function ServicesSection() {
                 </View>
                 <Icon name="arrowRight" size={18} />
               </AppLink>
-            </View>
+            </Reveal>
           ))}
         </View>
       </Container>

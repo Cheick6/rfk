@@ -14,7 +14,7 @@ export function ServicesMenu({ onNavigate }: ServicesMenuProps) {
   return (
     <View
       nativeID="menu-prestations"
-      className="hidden web:absolute web:left-0 web:right-0 web:top-full border-b border-line bg-card py-8 lg:flex"
+      className="motion-menu hidden web:absolute web:left-0 web:right-0 web:top-full border-b border-line bg-card py-8 lg:flex"
     >
       <Container className="flex-row gap-8">
         {serviceGroups.map((group) => (

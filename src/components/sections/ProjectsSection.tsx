@@ -2,6 +2,7 @@ import { View } from 'react-native';
 
 import { ButtonLink } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
+import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 
 import { BathroomComparison } from './BathroomComparison';
@@ -18,9 +19,9 @@ export function ProjectsSection() {
           />
           <ButtonLink href="/realisations" label="Voir les étapes" variant="secondary" className="self-start" />
         </View>
-        <View className="lg:w-[55%]">
+        <Reveal className="lg:w-[55%]" delay={120}>
           <BathroomComparison />
-        </View>
+        </Reveal>
       </Container>
     </View>
   );

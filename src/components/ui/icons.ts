@@ -15,7 +15,9 @@ import Mail from 'lucide-react-native/icons/mail';
 import MapPin from 'lucide-react-native/icons/map-pin';
 import Menu from 'lucide-react-native/icons/menu';
 import PaintRoller from 'lucide-react-native/icons/paint-roller';
+import Pause from 'lucide-react-native/icons/pause';
 import Phone from 'lucide-react-native/icons/phone';
+import Play from 'lucide-react-native/icons/play';
 import Store from 'lucide-react-native/icons/store';
 import Wrench from 'lucide-react-native/icons/wrench';
 import X from 'lucide-react-native/icons/x';
@@ -33,7 +35,9 @@ const icons = {
   mail: Mail,
   mapPin: MapPin,
   menu: Menu,
+  pause: Pause,
   phone: Phone,
+  play: Play,
   apartment: Building2,
   allTrades: HardHat,
   electricity: Zap,

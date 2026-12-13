@@ -6,6 +6,7 @@ import { QuoteSection } from '@/components/sections/QuoteSection';
 import { ReasonsSection } from '@/components/sections/ReasonsSection';
 import { ReviewsSection } from '@/components/sections/ReviewsSection';
 import { ServicesSection } from '@/components/sections/ServicesSection';
+import { TradesTicker } from '@/components/sections/TradesTicker';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { buildMetadata } from '@/lib/seo';
 import { businessSchema } from '@/lib/structured-data';
@@ -26,6 +27,7 @@ export default function HomePage() {
     <Screen title={seo.title}>
       <JsonLd data={businessSchema()} />
       <HomeHero />
+      <TradesTicker />
       <ServicesSection />
       <MethodSection
         title="Une entreprise tous corps d'état pour gérer votre chantier de A à Z"

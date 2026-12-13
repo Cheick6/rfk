@@ -1,6 +1,7 @@
 import { View } from 'react-native';
 
 import { Container } from '@/components/ui/Container';
+import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Heading, Paragraph } from '@/components/ui/Typography';
 import { reasons } from '@/content/home';
@@ -17,12 +18,12 @@ export function ReasonsSection() {
         />
         <View role="list" className="border-t border-line lg:flex-1">
           {reasons.map((reason) => (
-            <View role="listitem" key={reason.title} className="gap-1.5 border-b border-line py-6">
+            <Reveal role="listitem" key={reason.title} className="gap-1.5 border-b border-line py-6">
               <Heading level={3} size="card">
                 {reason.title}
               </Heading>
               <Paragraph>{reason.text}</Paragraph>
-            </View>
+            </Reveal>
           ))}
         </View>
       </Container>

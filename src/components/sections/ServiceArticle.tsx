@@ -3,6 +3,7 @@ import { Text, View } from 'react-native';
 import { ButtonLink } from '@/components/ui/Button';
 import { CheckList } from '@/components/ui/CheckList';
 import { Container } from '@/components/ui/Container';
+import { Reveal } from '@/components/ui/Reveal';
 import { Heading, Paragraph } from '@/components/ui/Typography';
 import { company } from '@/content/company';
 import { CONTACT_PATH } from '@/content/navigation';
@@ -39,7 +40,7 @@ export function ServiceArticle({ service }: ServiceArticleProps) {
 
 function ArticleSection({ section }: { section: ContentSection }) {
   return (
-    <View className="max-w-prose gap-5">
+    <Reveal className="max-w-prose gap-5">
       <Heading level={2} size="block">
         {section.title}
       </Heading>
@@ -47,6 +48,6 @@ function ArticleSection({ section }: { section: ContentSection }) {
         <Paragraph key={paragraph}>{paragraph}</Paragraph>
       ))}
       {section.bullets ? <CheckList items={section.bullets} /> : null}
-    </View>
+    </Reveal>
   );
 }

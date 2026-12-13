@@ -14,9 +14,12 @@ export function ServiceCard({ service }: ServiceCardProps) {
   return (
     <AppLink
       href={`/${service.slug}`}
-      className="group h-full gap-5 rounded-xl border border-line bg-card p-6 transition-colors duration-200 hover:border-glow lg:p-7"
+      className="group h-full gap-5 overflow-hidden rounded-xl border border-line bg-card p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-field lg:p-7"
     >
-      <Icon name={service.icon} size={30} />
+      <View className="absolute left-0 right-0 top-0 h-[3px] origin-left scale-x-0 bg-glow transition-transform duration-500 group-hover:scale-x-100" />
+      <View className="self-start transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-125">
+        <Icon name={service.icon} size={30} />
+      </View>
       <View className="flex-1 gap-2">
         <Heading level={3} size="card">
           {service.name}

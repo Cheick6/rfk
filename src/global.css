@@ -17,6 +17,11 @@ body {
   outline-offset: 3px;
 }
 
+/* Éléments non interactifs qui reçoivent le focus par le code, pour les lecteurs d'écran. */
+[tabindex='-1']:focus-visible {
+  outline: none;
+}
+
 .skip-link {
   position: fixed;
   top: 12px;

@@ -53,7 +53,9 @@ export function Header() {
             className="min-h-[44px] flex-row items-center gap-1.5"
           >
             <Text className={cn('font-medium text-base', isServicePage ? 'text-glow' : 'text-ink')}>Prestations</Text>
-            <Icon name="chevronDown" size={16} color={colors.muted} />
+            <View className={cn('transition-transform duration-200', openMenu === 'services' && 'rotate-180')}>
+              <Icon name="chevronDown" size={16} color={colors.muted} />
+            </View>
           </Pressable>
           {mainNavigation.map(({ href, label }) => {
             const isCurrent = pathname === href;

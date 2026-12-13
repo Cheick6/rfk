@@ -24,7 +24,7 @@ interface QuoteFormProps {
 
 export function QuoteForm({ initialProjectType }: QuoteFormProps) {
   const form = useQuoteForm(initialProjectType ?? null);
-  const { draft, errors, step, submission, failedAttempts } = form;
+  const { draft, errors, step, submission, failedAttempts, hasVisitedContact } = form;
   const formRef = useRef<HostInstance>(null);
 
   useEffect(() => {
@@ -43,7 +43,7 @@ export function QuoteForm({ initialProjectType }: QuoteFormProps) {
       <StepIndicator current={step === 'project' ? 1 : 2} />
 
       {step === 'project' ? (
-        <>
+        <View key="project" className={cn('gap-6', hasVisitedContact && 'motion-step-back')}>
           <ChoiceGroup
             label="Type de travaux"
             options={PROJECT_TYPES}
@@ -68,9 +68,9 @@ export function QuoteForm({ initialProjectType }: QuoteFormProps) {
             onChangeText={(value) => form.setField('details', value)}
           />
           <Button label="Continuer" onPress={form.goToContact} />
-        </>
+        </View>
       ) : (
-        <>
+        <View key="contact" className="motion-step-next gap-6">
           <TextField
             label="Nom"
             value={draft.name}
@@ -125,7 +125,7 @@ export function QuoteForm({ initialProjectType }: QuoteFormProps) {
               className="sm:flex-1"
             />
           </View>
-        </>
+        </View>
       )}
     </View>
   );

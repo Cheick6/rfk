@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { QuoteForm } from '@/components/forms/QuoteForm';
 import { ContactDetails } from '@/components/ui/ContactDetails';
 import { Container } from '@/components/ui/Container';
+import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import type { ProjectType } from '@/content/types';
 
@@ -24,9 +25,9 @@ export function QuoteSection({ title, tagline, projectType }: QuoteSectionProps)
           />
           <ContactDetails />
         </View>
-        <View className="lg:w-[52%]">
+        <Reveal className="lg:w-[52%]" delay={120}>
           <QuoteForm initialProjectType={projectType} />
-        </View>
+        </Reveal>
       </Container>
     </View>
   );

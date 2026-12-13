@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { PanResponder, Text, View, type AccessibilityActionEvent, type ViewProps } from 'react-native';
 
+import { useIntroSweep } from '@/hooks/useIntroSweep';
 import { colors } from '@/theme/tokens';
 
 import { Icon } from './icons';
@@ -33,10 +34,15 @@ interface BeforeAfterProps {
 export function BeforeAfter({ before, after, beforeAlt, afterAlt }: BeforeAfterProps) {
   const [position, setPosition] = useState(INITIAL_POSITION);
   const [width, setWidth] = useState(0);
+  const { elementRef, stop: stopIntro } = useIntroSweep(INITIAL_POSITION, setPosition);
+  const stopIntroRef = useRef(stopIntro);
   const widthRef = useRef(0);
   const startRef = useRef(0);
 
-  const move = (delta: number) => setPosition((current) => clampPercent(current + delta));
+  const move = (delta: number) => {
+    stopIntro();
+    setPosition((current) => clampPercent(current + delta));
+  };
 
   const panResponder = useMemo(() => {
     const toPercent = (offset: number) => clampPercent((offset / Math.max(widthRef.current, 1)) * 100);
@@ -44,6 +50,7 @@ export function BeforeAfter({ before, after, beforeAlt, afterAlt }: BeforeAfterP
       onStartShouldSetPanResponder: () => true,
       onMoveShouldSetPanResponder: (_, { dx, dy }) => Math.abs(dx) > Math.abs(dy),
       onPanResponderGrant: (event) => {
+        stopIntroRef.current();
         startRef.current = event.nativeEvent.locationX;
         setPosition(toPercent(startRef.current));
       },
@@ -63,6 +70,7 @@ export function BeforeAfter({ before, after, beforeAlt, afterAlt }: BeforeAfterP
 
   return (
     <View
+      ref={elementRef}
       {...panResponder.panHandlers}
       onKeyDown={handleKeyDown}
       accessible

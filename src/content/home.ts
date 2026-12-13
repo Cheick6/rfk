@@ -5,6 +5,18 @@ export const hero = {
     'Électricité, plomberie, peinture, finitions : une équipe jeune et réactive prend en charge vos travaux, avec un seul interlocuteur du premier appel à la livraison.',
 } as const;
 
+export const tickerItems = [
+  'Rénovation',
+  'Électricité',
+  'Plomberie',
+  'Peinture',
+  'Salle de bain',
+  'Cuisine',
+  'Nettoyage',
+  'Maintenance',
+  'Paris et Île-de-France',
+] as const;
+
 export const commitments = [
   { value: '24 h', label: 'Pour répondre à votre demande de devis' },
   { value: '1 seul', label: 'Interlocuteur pour tous les corps de métier' },

@@ -1,4 +1,5 @@
 import '../global.css';
+import '../theme/motion';
 
 import { useFonts } from 'expo-font';
 import { Slot } from 'expo-router';

@@ -15,7 +15,7 @@ export function MobileMenu({ onNavigate }: MobileMenuProps) {
   return (
     <View
       nativeID="menu-mobile"
-      className="h-[560px] web:absolute web:left-0 web:right-0 web:top-full border-b border-line bg-background web:h-[calc(100dvh-80px)] lg:hidden"
+      className="motion-menu h-[560px] web:absolute web:left-0 web:right-0 web:top-full border-b border-line bg-background web:h-[calc(100dvh-80px)] lg:hidden"
     >
       <ScrollView contentContainerClassName="gap-7 px-5 py-6">
         {serviceGroups.map((group) => (

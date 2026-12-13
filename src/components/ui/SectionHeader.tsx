@@ -1,7 +1,6 @@
-import { View } from 'react-native';
-
 import { cn } from '@/lib/cn';
 
+import { Reveal } from './Reveal';
 import { Heading, Paragraph } from './Typography';
 
 interface SectionHeaderProps {
@@ -14,7 +13,7 @@ interface SectionHeaderProps {
 
 export function SectionHeader({ title, tagline, text, className }: SectionHeaderProps) {
   return (
-    <View className={cn('max-w-4xl gap-4', className)}>
+    <Reveal className={cn('max-w-4xl gap-4', className)}>
       <Heading level={2} size="section">
         {title}
       </Heading>
@@ -22,6 +21,6 @@ export function SectionHeader({ title, tagline, text, className }: SectionHeader
         <Paragraph variant="tagline">{tagline}</Paragraph>
       ) : null}
       {text ? <Paragraph className="max-w-prose">{text}</Paragraph> : null}
-    </View>
+    </Reveal>
   );
 }
