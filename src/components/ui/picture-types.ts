@@ -10,7 +10,8 @@ export interface PictureProps {
   /** Texte alternatif, vide pour une image décorative. */
   alt: string;
   fit?: 'cover' | 'contain';
-  position?: 'center' | 'right';
+  /** Point horizontal à garder visible quand l'image est rognée, de 0 (gauche) à 100 (droite). */
+  focusX?: number;
   /** À réserver à l'image principale visible dès l'ouverture de la page. */
   priority?: boolean;
 }

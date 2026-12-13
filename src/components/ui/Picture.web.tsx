@@ -4,7 +4,7 @@ import type { PictureProps } from './picture-types';
  * Version web : expo-image n'écrit pas de balise <img> dans le HTML statique,
  * ce qui priverait les moteurs de recherche des photos et de leur description.
  */
-export function Picture({ source, alt, fit = 'cover', position = 'center', priority = false }: PictureProps) {
+export function Picture({ source, alt, fit = 'cover', focusX = 50, priority = false }: PictureProps) {
   return (
     <img
       src={source.uri}
@@ -15,7 +15,7 @@ export function Picture({ source, alt, fit = 'cover', position = 'center', prior
       fetchPriority={priority ? 'high' : 'auto'}
       decoding="async"
       draggable={false}
-      style={{ display: 'block', width: '100%', height: '100%', objectFit: fit, objectPosition: position }}
+      style={{ display: 'block', width: '100%', height: '100%', objectFit: fit, objectPosition: `${focusX}% 50%` }}
     />
   );
 }

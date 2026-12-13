@@ -15,7 +15,7 @@ export function buildMetadata({ title, description, path }: PageMetadataInput): 
     url: absoluteUrl('/og.jpg'),
     width: 1200,
     height: 630,
-    alt: 'Chantier sur les toits de Paris au crépuscule',
+    alt: 'Artisan au travail dans un appartement parisien en rénovation',
   };
 
   return {

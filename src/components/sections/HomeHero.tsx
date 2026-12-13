@@ -11,8 +11,14 @@ import { commitments, hero } from '@/content/home';
 import { CONTACT_PATH } from '@/content/navigation';
 import { animationDelay } from '@/lib/motion';
 
-/** Dégradé qui garantit la lisibilité du texte sur la photo. */
-const OVERLAY_COLORS = ['rgba(6,12,20,0.97)', 'rgba(6,12,20,0.86)', 'rgba(6,12,20,0.35)'] as const;
+/** Garde l'artisan dans le cadre sur les écrans étroits. */
+const ARTISAN_FOCUS_X = 91;
+
+/** Dégradé qui garantit la lisibilité du texte sur la photo, sans éteindre la scène à droite. */
+const OVERLAY_COLORS = ['rgba(6,12,20,0.85)', 'rgba(6,12,20,0.6)', 'rgba(6,12,20,0.05)'] as const;
+
+/** Fondu sous les chiffres clés, placés sur la partie éclairée de la photo. */
+const BOTTOM_FADE_COLORS = ['rgba(6,12,20,0)', 'rgba(6,12,20,0.88)'] as const;
 
 const WORD_DELAY_MS = 55;
 const titleWords = hero.title.split(' ');
@@ -23,10 +29,10 @@ export function HomeHero() {
     <View className="overflow-hidden border-b border-line">
       <View className="motion-drift absolute inset-0">
         <Picture
-          source={require('@/assets/images/hero-chantier.jpg')}
-          position="right"
+          source={require('@/assets/images/hero-appartement.jpg')}
+          focusX={ARTISAN_FOCUS_X}
           priority
-          alt="Ouvriers sur un chantier avec la tour Eiffel en arrière-plan, au crépuscule"
+          alt="Artisan lissant un mur à l'enduit dans un appartement haussmannien, avec vue sur les toits de Paris"
         />
       </View>
       <LinearGradient
@@ -35,7 +41,8 @@ export function HomeHero() {
         end={{ x: 1, y: 0.5 }}
         style={StyleSheet.absoluteFill}
       />
-      <View className="absolute inset-0 bg-background/60 md:hidden" />
+      <LinearGradient colors={BOTTOM_FADE_COLORS} locations={[0.5, 0.85]} style={StyleSheet.absoluteFill} />
+      <View className="absolute inset-0 bg-background/60 md:bg-background/40 lg:hidden" />
 
       <Container className="gap-14 pb-8 pt-16 lg:pb-10 lg:pt-24">
         <View className="max-w-4xl gap-7">
