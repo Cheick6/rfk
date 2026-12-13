@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  background-color: theme('colors.background');
+  color-scheme: dark;
+  scroll-padding-top: 100px;
+}
+
+body {
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 3px solid theme('colors.glow');
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background-color: theme('colors.ink');
+  color: theme('colors.background');
+  font-family: theme('fontFamily.bold');
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
