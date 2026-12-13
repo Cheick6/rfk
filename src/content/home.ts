@@ -8,6 +8,7 @@ export const hero = {
 export const commitments = [
   { value: '24 h', label: 'Pour répondre à votre demande de devis' },
   { value: '1 seul', label: 'Interlocuteur pour tous les corps de métier' },
+  { value: '100 %', label: 'Engagés pour votre satisfaction, de la visite à la livraison' },
   { value: '7 j/7', label: 'Disponibles pour les particuliers et les professionnels' },
 ] as const;
 
@@ -32,7 +33,7 @@ export const reasons = [
     text: 'Les zones occupées sont protégées et le nettoyage de fin de travaux est inclus.',
   },
   {
-    title: 'Un professionnel par métier',
+    title: 'Des artisans qualifiés et assurés',
     text: 'Chaque lot est confié à un artisan du métier concerné, et une seule personne coordonne le tout.',
   },
 ] as const;

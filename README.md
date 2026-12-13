@@ -34,7 +34,7 @@ src/theme/tokens.js  Couleurs et polices
 | --- | --- |
 | Téléphone, adresse, SIRET | `src/content/company.ts` |
 | Textes d'une page métier | `src/content/services/` |
-| Avis clients (section masquée tant que la liste est vide) | `src/content/reviews.ts` |
+| Avis clients (affichés une fois `isVerified: true`) | `src/content/reviews.ts` |
 | Mentions légales | `src/content/legal.ts` |
 
 Pour ajouter une page métier : ajouter son adresse dans `SERVICE_SLUGS` (`src/content/types.ts`), créer son fichier de contenu, puis la déclarer dans `src/content/services/index.ts`. TypeScript signale tout oubli, et le sitemap suit automatiquement.
