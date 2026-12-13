@@ -41,6 +41,7 @@ yarn-error.*
 /android
 
 # env / vercel
-.env
-.vercel/
+.env*
+!.env.example
+.vercel
 coverage/
