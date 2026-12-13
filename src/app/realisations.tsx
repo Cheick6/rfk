@@ -1,4 +1,4 @@
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import { Screen } from '@/components/layout/Screen';
 import { BathroomComparison } from '@/components/sections/BathroomComparison';
@@ -6,6 +6,7 @@ import { PageHero } from '@/components/sections/PageHero';
 import { QuoteSection } from '@/components/sections/QuoteSection';
 import { CheckList } from '@/components/ui/CheckList';
 import { Container } from '@/components/ui/Container';
+import { Picture } from '@/components/ui/Picture';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { ServiceGrid } from '@/components/ui/ServiceGrid';
 import { Heading, Paragraph } from '@/components/ui/Typography';
@@ -47,6 +48,18 @@ export default function ProjectsPage() {
         intro="Ce qui change entre le premier rendez-vous et la remise des clés, et les étapes qui rendent cette transformation possible."
         breadcrumb={{ name: 'Réalisations', path: PATH }}
       />
+      <Container className="gap-3 pt-16 lg:pt-24">
+        <View className="aspect-video overflow-hidden rounded-xl border border-line">
+          <Picture
+            source={require('@/assets/images/piece-avant-apres.jpg')}
+            priority
+            alt="Pièce d'un appartement parisien : murs bruts et sol protégé à gauche, moulures, parquet et cuisine rénovés à droite"
+          />
+        </View>
+        <Text className="font-sans text-sm leading-6 text-muted">
+          Visuel d'illustration : la même pièce, pendant et après les travaux.
+        </Text>
+      </Container>
       <Container className="gap-10 py-16 lg:flex-row lg:items-center lg:gap-16 lg:py-24">
         <View className="lg:w-[58%]">
           <BathroomComparison />
