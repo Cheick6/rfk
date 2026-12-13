@@ -77,8 +77,8 @@ export function HomeHero() {
 
         <View role="list" className="flex-col gap-5 border-t border-field pt-6 sm:flex-row sm:flex-wrap sm:gap-8">
           {commitments.map(({ value, label }) => (
-            <View role="listitem" key={value} className="flex-row items-baseline gap-3 sm:flex-1 sm:basis-[40%] sm:flex-col sm:gap-1 lg:basis-0">
-              <Text className="min-w-[84px] font-display text-4xl leading-10 text-glow">{value}</Text>
+            <View role="listitem" key={value} className="flex-row items-center gap-4 sm:flex-1 sm:basis-[40%] sm:flex-col sm:items-start sm:gap-1 lg:basis-0">
+              <Text className="w-[84px] sm:w-auto font-display text-4xl leading-10 text-glow">{value}</Text>
               <Text className="flex-1 font-sans text-base leading-6 text-ink sm:flex-none">{label}</Text>
             </View>
           ))}
